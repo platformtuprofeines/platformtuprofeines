@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/estilos.css">
+  <title>Dashboard - Classroom Hub</title>
+</head>
+<body>
+  <nav class="topbar">
+    <span class="topbar-title">🎓 Classroom Hub</span>
+    <span id="user-greeting"></span>
+    <a href="index.html" id="logout-btn" class="logout-link">Cerrar sesión</a>
+  </nav>
+
+  <div class="dashboard">
+    <h2>Elige una unidad</h2>
+    <div class="units-grid">
+
+      <a href="exercises/unit1.html" class="unit-card" style="--accent:#FF6B9D;">
+        <span class="unit-number">Unit 1</span>
+        <span class="unit-title">Verb To Be</span>
+        <span class="unit-desc">am / is / are</span>
+      </a>
+
+      <a href="exercises/unit2.html" class="unit-card" style="--accent:#7EC8E3;">
+        <span class="unit-number">Unit 2</span>
+        <span class="unit-title">Present Simple</span>
+        <span class="unit-desc">Daily routines</span>
+      </a>
+
+      <a href="exercises/unit3.html" class="unit-card" style="--accent:#C3A6FF;">
+        <span class="unit-number">Unit 3</span>
+        <span class="unit-title">Present Continuous</span>
+        <span class="unit-desc">What are you doing?</span>
+      </a>
+
+      <a href="exercises/unit4.html" class="unit-card" style="--accent:#FFD166;">
+        <span class="unit-number">Unit 4</span>
+        <span class="unit-title">Past Simple</span>
+        <span class="unit-desc">Regular & irregular verbs</span>
+      </a>
+
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const user = localStorage.getItem('ch_user');
+      if (!user) { window.location.href = 'login.html'; return; }
+      document.getElementById('user-greeting').textContent = '¡Hola, ' + user + '!';
+      document.getElementById('logout-btn').addEventListener('click', function() {
+        localStorage.removeItem('ch_user');
+      });
+    })();
+  </script>
+</body>
+</html>
